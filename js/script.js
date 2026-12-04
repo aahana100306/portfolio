@@ -167,7 +167,6 @@ sections.forEach(section => {
 
 const themeToggle = document.getElementById("themeToggle");
 
-// Restore saved theme. Default is light.
 const savedTheme = localStorage.getItem("aahana-theme") || "light";
 
 document.body.setAttribute("data-theme", savedTheme);
@@ -218,7 +217,6 @@ projectCards.forEach(card => {
 
   card.addEventListener("pointermove", event => {
 
-    // Only activate for mouse-like pointers.
     if (event.pointerType !== "mouse") return;
 
     const rect = card.getBoundingClientRect();
@@ -232,7 +230,6 @@ projectCards.forEach(card => {
     const rotateY = ((x - centerX) / centerX) * 3;
     const rotateX = ((centerY - y) / centerY) * 3;
 
-    // Move the card gently towards the cursor.
     card.style.transform = `
       perspective(1100px)
       rotateX(${rotateX}deg)
@@ -240,7 +237,6 @@ projectCards.forEach(card => {
       translateY(-5px)
     `;
 
-    // Move the spotlight with the cursor.
     card.style.setProperty("--spot-x", `${x}px`);
     card.style.setProperty("--spot-y", `${y}px`);
 
@@ -256,7 +252,6 @@ projectCards.forEach(card => {
   });
 
 });
-
 
 // =========================================================
 // PROJECT GALLERY — FILTERING
@@ -286,28 +281,17 @@ const projectModalPanel =
 
 const projectDetails = {
 
-  // -------------------------------------------------------
-  // 1. DIY 3D LIDAR SCANNER
-  // -------------------------------------------------------
-
   lidar: {
     eyebrow: "01 / ROBOTICS & AI",
-
     title: "DIY 3D LiDAR Scanner",
-
     summary:
       "A low-cost 3D scanning system that turns a 2D LiDAR into a 3D point-cloud scanner by combining controlled tilt movement with IMU angle readings.",
-
     area: "Robotics · 3D perception",
-
     status: "Research project",
-
     contribution:
       "Developed the frontend visualization interface for the scanner. Built an interactive point-cloud viewer with free camera controls, point accumulation, scan management, point-size adjustment, dark mode and export functionality. Also collaborated on integrating real-time LiDAR data with AI-based human and object detection.",
-
     approach:
       "The YDLidar X2 captures 2D distance measurements while a servo changes its tilt angle. An MPU6050 provides orientation information, allowing successive scans to be assembled into a 3D point cloud. The Raspberry Pi handles the scanner-side data flow and the viewer displays the resulting geometry.",
-
     stack: [
       "React",
       "Vite",
@@ -320,34 +304,21 @@ const projectDetails = {
       "ESP32",
       "MPU6050"
     ],
-
     note:
       "The system is a collaborative hardware and software project. The description separates the visualization work from the wider scanner and AI integration."
   },
 
-
-  // -------------------------------------------------------
-  // 2. SPEECH EMOTION RECOGNITION
-  // -------------------------------------------------------
-
   ser: {
     eyebrow: "02 / DEEP LEARNING",
-
     title: "Speech Emotion Recognition",
-
     summary:
       "An audio deep-learning project exploring how emotion can be classified from speech using a unified multi-dataset preparation and training workflow.",
-
     area: "AI · Audio classification",
-
     status: "Model development",
-
     contribution:
       "Worked on dataset preparation, manifest creation, preprocessing and model-training experiments. The workflow brings speech samples from CREMA-D, RAVDESS and TESS into a common structure for training and evaluation.",
-
     approach:
       "Audio data is organized into a unified manifest, processed into model-ready features and divided into training, validation and test splits. The model-development workflow focuses on recognizing emotion categories from speech rather than relying on text transcripts.",
-
     stack: [
       "Python",
       "PyTorch",
@@ -357,34 +328,21 @@ const projectDetails = {
       "RAVDESS",
       "TESS"
     ],
-
     note:
       "This is an ongoing machine-learning project. No accuracy or performance figures are presented here because verified final evaluation results have not been added."
   },
 
-
-  // -------------------------------------------------------
-  // 3. DESK HELPER
-  // -------------------------------------------------------
-
   deskhelper: {
     eyebrow: "03 / PRODUCT DEVELOPMENT",
-
     title: "Desk Helper — Programmable Macro Pad",
-
     summary:
       "A desktop configurator designed to make a programmable macro pad easier to customize and manage.",
-
     area: "Frontend · Desktop application",
-
     status: "Team project",
-
     contribution:
       "Designed and developed the desktop configurator UI. Built interfaces for key mapping, macro editing, encoder configuration, OLED customization, profiles, firmware workflows and persistent state management.",
-
     approach:
       "The application organizes the macro pad's configuration into focused screens. Users can work with key assignments, macros, encoder behavior, OLED content and profiles through a single desktop interface.",
-
     stack: [
       "React",
       "TypeScript",
@@ -392,34 +350,21 @@ const projectDetails = {
       "Tauri",
       "Zustand"
     ],
-
     note:
       "Team project with Karthik Kumar, Rohan Alex Basil and Sparsh Tyagi. My documented focus was frontend and configurator development."
   },
 
-
-  // -------------------------------------------------------
-  // 4. MASKED FLIPPER
-  // -------------------------------------------------------
-
   maskedflipper: {
     eyebrow: "04 / EMBEDDED SYSTEMS",
-
     title: "Masked Flipper",
-
     summary:
       "A Raspberry Pi 4-based modular multi-tool that brings together several hardware interfaces for cybersecurity education, research and ethical security testing.",
-
     area: "Embedded systems · Security",
-
     status: "Team project",
-
     contribution:
       "Contributed to project architecture and hardware/software integration for a modular platform. The project combines Sub-GHz RF, NFC/RFID, infrared, WiFi/Bluetooth, USB HID and GPIO capabilities.",
-
     approach:
       "The platform is designed around a Raspberry Pi and modular hardware interfaces. Its software and hardware components are organized so different capabilities can be integrated into one portable research and learning device.",
-
     stack: [
       "Raspberry Pi 4",
       "Python",
@@ -428,34 +373,21 @@ const projectDetails = {
       "NFC/RFID",
       "Linux"
     ],
-
     note:
       "The project is intended for cybersecurity education and authorized testing. This summary describes the documented project scope and contribution without claiming unverified feature completion."
   },
 
-
-  // -------------------------------------------------------
-  // 5. AEROCADASTRA
-  // -------------------------------------------------------
-
   aerocadastra: {
     eyebrow: "05 / AERIAL ROBOTICS",
-
     title: "AeroCadastra — Autonomous Multi-Aircraft Fleet",
-
     summary:
       "A fleet-oriented unmanned aerial system combining a fixed-wing carrier with two autonomous child drones.",
-
     area: "Autonomous systems · Robotics",
-
     status: "In progress",
-
     contribution:
       "Contributing to system architecture for coordinated flight, deployment, independent live video feeds and a unified ground-station interface.",
-
     approach:
       "The system is designed around a fixed-wing carrier and two child drones coordinated through GNSS, telemetry and relative-position logic. The architecture is intended to scale to additional child drones.",
-
     stack: [
       "Flight controllers",
       "GNSS",
@@ -465,7 +397,6 @@ const projectDetails = {
       "Computer Vision",
       "AI"
     ],
-
     note:
       "AeroCadastra is an ongoing collaborative project. The case study describes the current system direction, not a completed deployment."
   }
@@ -478,7 +409,6 @@ const projectDetails = {
 // =========================================================
 
 function updateProjectCount() {
-
   if (!projectGrid) return;
 
   const visibleCards = [
@@ -501,14 +431,10 @@ function updateProjectCount() {
 // =========================================================
 
 projectFilters.forEach(filterButton => {
-
   filterButton.addEventListener("click", () => {
-
     const selectedFilter = filterButton.dataset.filter;
 
-    // Update active filter styling.
     projectFilters.forEach(button => {
-
       const isActive = button === filterButton;
 
       button.classList.toggle("active", isActive);
@@ -517,25 +443,19 @@ projectFilters.forEach(filterButton => {
         "aria-pressed",
         String(isActive)
       );
-
     });
 
-    // Show or hide project cards.
     projectGrid.querySelectorAll(".project-card").forEach(card => {
-
       const categories =
         (card.dataset.category || "").split(" ");
 
       card.hidden =
         selectedFilter !== "all" &&
         !categories.includes(selectedFilter);
-
     });
 
     updateProjectCount();
-
   });
-
 });
 
 
@@ -544,7 +464,6 @@ projectFilters.forEach(filterButton => {
 // =========================================================
 
 function openProjectModal(projectKey, triggerButton) {
-
   const project = projectDetails[projectKey];
 
   if (!project || !projectModal) return;
@@ -573,37 +492,28 @@ function openProjectModal(projectKey, triggerButton) {
   document.getElementById("modalNote").textContent =
     project.note;
 
-
-  // Add technology tags.
   const stackContainer =
     document.getElementById("modalStack");
 
   stackContainer.replaceChildren();
 
   project.stack.forEach(technology => {
-
     const tag = document.createElement("span");
 
     tag.textContent = technology;
 
     stackContainer.appendChild(tag);
-
   });
 
-
-  // Display modal.
   projectModal.classList.add("open");
 
   projectModal.setAttribute("aria-hidden", "false");
 
   document.body.classList.add("modal-open");
 
-  // Save the button that opened the modal.
   projectModal._triggerButton = triggerButton;
 
-  // Move keyboard focus into the modal.
   projectModalPanel.focus();
-
 }
 
 
@@ -612,7 +522,6 @@ function openProjectModal(projectKey, triggerButton) {
 // =========================================================
 
 function closeProjectModal() {
-
   if (
     !projectModal ||
     !projectModal.classList.contains("open")
@@ -626,13 +535,11 @@ function closeProjectModal() {
 
   document.body.classList.remove("modal-open");
 
-  // Return focus to the button that opened the modal.
   const triggerButton = projectModal._triggerButton;
 
   if (triggerButton) {
     triggerButton.focus();
   }
-
 }
 
 
@@ -641,88 +548,14 @@ function closeProjectModal() {
 // =========================================================
 
 document.querySelectorAll(".project-open").forEach(button => {
-
   button.addEventListener("click", () => {
-
     const card = button.closest(".project-card");
 
     openProjectModal(card?.dataset.project, button);
-
   });
+  const footerYear = document.getElementById("year");
 
+if (footerYear) {
+  footerYear.textContent = new Date().getFullYear();
+}
 });
-
-
-// =========================================================
-// MODAL BACKDROP AND CLOSE BUTTON
-// =========================================================
-
-projectModal?.querySelectorAll("[data-modal-close]").forEach(closeTarget => {
-
-  closeTarget.addEventListener("click", closeProjectModal);
-
-});
-
-
-// =========================================================
-// MODAL KEYBOARD ACCESSIBILITY
-// =========================================================
-
-document.addEventListener("keydown", event => {
-
-  if (!projectModal?.classList.contains("open")) return;
-
-  // Escape closes the modal.
-  if (event.key === "Escape") {
-
-    closeProjectModal();
-
-    return;
-
-  }
-
-  // Keep keyboard focus inside the modal.
-  if (event.key === "Tab") {
-
-    const focusable = [
-      ...projectModalPanel.querySelectorAll(
-        'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-      )
-    ];
-
-    if (!focusable.length) return;
-
-    const first = focusable[0];
-
-    const last = focusable[focusable.length - 1];
-
-    if (
-      event.shiftKey &&
-      document.activeElement === first
-    ) {
-
-      event.preventDefault();
-
-      last.focus();
-
-    } else if (
-      !event.shiftKey &&
-      document.activeElement === last
-    ) {
-
-      event.preventDefault();
-
-      first.focus();
-
-    }
-
-  }
-
-});
-
-
-// =========================================================
-// INITIALIZE PROJECT COUNT
-// =========================================================
-
-updateProjectCount();

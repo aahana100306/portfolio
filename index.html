@@ -12,7 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations/hero-globe.css">
+  <link rel="stylesheet" href="css/animations/about-animation.css">
   <script defer src="js/script.js"></script>
+  <script defer src="js/animations/hero-globe.js"></script>
+  <script defer src="js/animations/about-animation.js"></script>
 </head>
 
 <body>
@@ -70,9 +74,15 @@
           AI • TECHNOLOGY • CREATIVITY
         </p>
 
-        <h1>
-          Building the future,<br>
-          <em>with a little sparkle.</em>
+        <h1 class="hero-title">
+          <span class="hero-title-line">
+            <span class="hero-word" style="--word-index:0">Building</span>
+            <span class="hero-word" style="--word-index:1">the</span>
+            <span class="hero-word" style="--word-index:2">future,</span>
+          </span>
+          <span class="hero-title-line hero-title-line-accent">
+            <em class="hero-word" style="--word-index:4">with a little sparkle.</em>
+          </span>
         </h1>
 
         <p class="hero-intro">
@@ -89,30 +99,20 @@
           </a>
         </div>
 
-        <div class="hero-meta">
-          <span>BASED IN INDIA</span>
-          <span class="meta-star">✳</span>
-          <span>ALWAYS LEARNING</span>
-        </div>
+        
       </div>
 
-      <div class="hero-art reveal" aria-label="Abstract pink and gold futuristic artwork">
-        <div class="art-orbit orbit-one"></div>
-        <div class="art-orbit orbit-two"></div>
-        <div class="art-orbit orbit-three"></div>
-        <div class="art-core"><span>✳</span></div>
-        <div class="art-satellite satellite-one">✧</div>
-        <div class="art-satellite satellite-two">♡</div>
-        <div class="art-satellite satellite-three">✦</div>
-        <div class="art-label label-top">IDEAS IN MOTION</div>
-        <div class="art-label label-bottom">CURIOUS BY DESIGN · 2026</div>
+      <div class="hero-art hero-globe reveal" id="heroGlobe" aria-label="Interactive animated neural globe. Move your pointer over it and click to send a signal.">
+        <canvas id="heroGlobeCanvas" aria-hidden="true"></canvas>
+        <div class="globe-vignette" aria-hidden="true"></div>
+        <div class="globe-caption globe-caption-top">IDEAS IN MOTION</div>
+        <div class="globe-caption globe-caption-bottom">CURIOUS BY DESIGN · 2026</div>
+        <div class="globe-hint" aria-hidden="true">MOVE TO EXPLORE <span>✧</span></div>
         <div class="floating-note note-one">dream<br>→ build</div>
-        <div class="floating-note note-two">AI / ML<br>✧</div>
+        
       </div>
 
-      <a class="scroll-cue" href="#about">
-        <span></span> SCROLL TO EXPLORE
-      </a>
+      
 
       <div class="hero-sparkle sparkle-a">✧</div>
       <div class="hero-sparkle sparkle-b">✳</div>
@@ -128,7 +128,8 @@
     </section>
 
     <!-- ABOUT -->
-    <section class="section section-wrap about-section" id="about">
+    <section class="section section-wrap about-section" id="about" data-mode="a">
+      <canvas id="aboutCanvas" aria-hidden="true"></canvas>
       <div class="section-heading reveal">
         <p class="eyebrow">01 / A LITTLE INTRODUCTION</p>
         <h2>
@@ -138,43 +139,42 @@
       </div>
 
       <div class="about-grid">
-        <div class="about-card portrait-card reveal">
-          <div class="portrait-frame">
-            <div class="portrait-sun"></div>
-            <div class="portrait-monogram">A<span>♡</span></div>
-            <p>IN A WORLD OF POSSIBILITIES</p>
+        <div class="about-animation-stage reveal" id="aboutStage">
+          <div class="about-stage-frame" aria-hidden="true"></div>
+          <div class="about-animation-control">
+            <p id="aboutCaption">A little space for big ideas</p>
+            <input id="aboutMix" type="range" min="0" max="100" value="55" aria-label="Move from logic to imagination">
+            <div class="about-stage-labels"><span>LOGIC</span><span>IMAGINATION</span></div>
           </div>
-          <span class="card-caption">
-            A little space for big ideas <b>✧</b>
-          </span>
         </div>
 
         <div class="about-copy reveal">
           <p class="large-copy">
             I'm a B.Tech Artificial Intelligence student at
             <strong>Amity University, Noida</strong>, interested in the ways
-            intelligent systems can make the world more useful, accessible
+            <span data-m="ai">intelligent systems</span> can make the world more useful, accessible
             and interesting.
           </p>
 
           <p>
             I enjoy exploring the full journey from an idea to a working
-            product — experimenting with machine learning, building
-            interfaces, connecting hardware and software, and learning
+            product — <span data-m="ai">experimenting with machine learning</span>, <span data-m="design">building
+            interfaces</span>, <span data-m="projects">connecting hardware and software</span>, and learning
             from every iteration.
           </p>
 
           <p>
             Outside the code, I care about the details: how something feels
-            to use, how clearly it communicates, and how a little creativity
+            <span data-m="design">to use</span>, how clearly it communicates, and how <span data-m="design">a little creativity</span>
             can make technology more human.
           </p>
 
-          <div class="about-facts">
-            <div><span>01</span><b>AI & machine learning</b></div>
-            <div><span>02</span><b>Building real-world projects</b></div>
-            <div><span>03</span><b>Design-minded development</b></div>
+          <div class="about-animation-pillars" role="group" aria-label="Explore areas of interest">
+            <button type="button" data-p="ai" aria-pressed="false">AI &amp; machine learning</button>
+            <button type="button" data-p="projects" aria-pressed="false">Building real-world projects</button>
+            <button type="button" data-p="design" aria-pressed="false">Design-minded development</button>
           </div>
+          <p class="about-animation-hint">Hover a topic: the animation and highlighted words follow.</p>
         </div>
       </div>
     </section>
@@ -680,54 +680,81 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="contact-section" id="contact">
-      <div class="contact-orb orb-left"></div>
-      <div class="contact-orb orb-right"></div>
+    <!-- CONTACT + FOOTER: ONE UNIFIED CLOSING SECTION -->
+    <section class="contact-section unified-contact" id="contact">
+      <div class="contact-orb orb-left" aria-hidden="true"></div>
+      <div class="contact-orb orb-right" aria-hidden="true"></div>
 
-      <div class="section-wrap contact-inner reveal">
-        <p class="eyebrow">05 / YOUR TURN</p>
-        <h2>
-          Have a bright idea?<br>
-          <em>Let's make it happen.</em>
-        </h2>
+      <div class="unified-contact-grid section-wrap">
+        <div class="contact-inner reveal">
+          <p class="eyebrow">05 / YOUR TURN</p>
+          <h2>
+            Have a bright idea?<br>
+            <em>Let's make it happen.</em>
+          </h2>
 
-        <p>
-          I'm always happy to connect about interesting projects,
-          opportunities, collaborations or conversations about technology.
-        </p>
+          <p>
+            I'm always happy to connect about interesting projects,
+            opportunities, collaborations or conversations about technology.
+          </p>
 
-        <a class="button button-light" href="mailto:YOUR_EMAIL@example.com">
-          Say hello <span>↗</span>
-        </a>
-
-        <div class="contact-socials">
-          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
-            LinkedIn ↗
+          <a class="button button-light" href="mailto:aahana_hajariwala@icloud.com">
+            Say hello <span>↗</span>
           </a>
-          <a href="https://github.com/" target="_blank" rel="noreferrer">
-            GitHub ↗
-          </a>
-          <a href="mailto:YOUR_EMAIL@example.com">Email ↗</a>
+
+          <div class="contact-socials">
+            <a href="https://www.linkedin.com/in/aahana-hajariwala-27a9373b3/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/aahana100306" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="mailto:aahana_hajariwala@icloud.com">Email ↗</a>
+          </div>
         </div>
+
+        <footer class="site-footer" aria-label="Website footer">
+          <div class="footer-main">
+            <div class="footer-brand-block">
+              <a class="brand" href="#home" aria-label="Aahana home">aahana<span>♡</span></a>
+              <p>Made of curiosity, code &amp; a little magic.</p>
+            </div>
+
+            <nav class="footer-column" aria-label="Explore">
+              <h2>EXPLORE</h2>
+              <a href="#home">Home</a>
+              <a href="#about">About</a>
+              <a href="#projects">Projects</a>
+              <a href="#experience">Experience</a>
+              <a href="#hackathons">Hackathons</a>
+              <a href="#skills">Skills</a>
+            </nav>
+
+            <nav class="footer-column" aria-label="Connect">
+              <h2>CONNECT</h2>
+              <a href="https://www.linkedin.com/in/aahana-hajariwala-27a9373b3/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="https://github.com/aahana100306" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="mailto:aahana_hajariwala@icloud.com">Email ↗</a>
+            </nav>
+
+            <nav class="footer-column footer-legal" aria-label="Legal information">
+              <h2>INFORMATION</h2>
+              <a href="legal.html#privacy">Privacy policy</a>
+              <a href="legal.html#terms">Terms of use</a>
+              <a href="legal.html#copyright">Copyright</a>
+              <a href="legal.html#disclaimer">Disclaimer</a>
+              <a href="legal.html#accessibility">Accessibility</a>
+              <a href="legal.html#sitemap">Sitemap</a>
+            </nav>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© <span id="year"></span> AAHANA. ALL RIGHTS RESERVED.</span>
+            <span>DESIGNED WITH ♡ IN INDIA</span>
+            <a href="legal.html#sitemap">SITEMAP</a>
+            <a class="back-top" href="#home">BACK TO TOP ↑</a>
+            <span class="footer-sparkle" aria-hidden="true">✧ ✳ ✧</span>
+          </div>
+        </footer>
       </div>
     </section>
   </main>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="footer-top">
-      <a class="brand" href="#home">aahana<span>♡</span></a>
-      <p>Made of curiosity, code & a little magic.</p>
-      <a class="back-top" href="#top">BACK TO TOP ↑</a>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> AAHANA. ALL RIGHTS RESERVED.</span>
-      <span>DESIGNED WITH ♡ IN INDIA</span>
-      <span class="footer-sparkle">✧ ✳ ✧</span>
-    </div>
-  </footer>
 
   <!-- PROJECT CASE STUDY MODAL -->
   <div class="project-modal" id="projectModal" aria-hidden="true">

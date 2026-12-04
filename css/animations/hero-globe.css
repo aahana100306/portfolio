@@ -1,0 +1,373 @@
+/* =========================================================
+   HERO GLOBE — isolated animation styles
+   Works with the portfolio's existing light/dark theme.
+   ========================================================= */
+
+.hero-globe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  background: transparent;
+  border-radius: 50%;
+  --globe-pink: 201, 141, 165;
+  --globe-gold: 200, 168, 107;
+  --globe-glow: rgba(201, 141, 165, .16);
+}
+
+#heroGlobeCanvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: heroGlobeFade 1.4s .15s ease forwards;
+  touch-action: pan-y;
+}
+
+.globe-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 58% 55%,
+    transparent 35%,
+    var(--paper) 100%
+  );
+  opacity: .14;
+}
+
+.globe-caption {
+  position: absolute;
+  z-index: 2;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  pointer-events: none;
+  opacity: .85;
+}
+
+.globe-caption-top {
+  top: 7%;
+  right: 4%;
+}
+
+.globe-caption-bottom {
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.globe-hint {
+  position: absolute;
+  z-index: 2;
+  right: 4%;
+  bottom: 14%;
+  color: var(--muted);
+  font-size: 7px;
+  letter-spacing: .15em;
+  pointer-events: none;
+  opacity: .72;
+}
+
+.globe-hint span {
+  color: var(--gold);
+  font-size: 13px;
+  margin-left: 5px;
+}
+
+.hero-title-line {
+  display: block;
+}
+
+.hero-title-line-accent {
+  margin-top: 2px;
+}
+
+.hero-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.34em);
+  filter: blur(7px);
+  animation: heroWordIn .85s cubic-bezier(.2, .7, .2, 1) forwards;
+  animation-delay: calc(var(--word-index, 0) * 105ms + 180ms);
+}
+
+.hero-title em.hero-word {
+  background: linear-gradient(
+    105deg,
+    var(--rose) 20%,
+    #f1d9df 43%,
+    var(--gold) 53%,
+    var(--rose) 78%
+  );
+  background-size: 240% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation:
+    heroWordIn .85s cubic-bezier(.2, .7, .2, 1) forwards,
+    heroWordShine 6s ease-in-out 2s infinite;
+  animation-delay:
+    calc(var(--word-index, 0) * 105ms + 180ms),
+    2.2s;
+}
+
+@keyframes heroWordIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroWordShine {
+  0%, 100% { background-position: 120% 0; }
+  55% { background-position: -120% 0; }
+}
+
+@keyframes heroGlobeFade {
+  to { opacity: 1; }
+}
+
+/* Dark mode uses the same pink/gold identity with brighter nodes. */
+body[data-theme="dark"] .hero-globe {
+  --globe-pink: 222, 165, 201;
+  --globe-gold: 231, 199, 130;
+  --globe-glow: rgba(212, 160, 192, .2);
+}
+
+body[data-theme="dark"] .globe-vignette {
+  background: radial-gradient(
+    ellipse at 58% 55%,
+    transparent 32%,
+    var(--paper) 100%
+  );
+  opacity: .08;
+}
+
+@media (max-width: 900px) {
+  .hero-globe {
+    min-height: 390px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-globe {
+    position: relative;
+    left: 50%;
+    width: 100vw;
+    max-width: 100vw;
+    height: min(92vw, 430px);
+    min-height: 310px;
+    margin: 5px 0 0 -50vw;
+    transform: none !important;
+    overflow: hidden;
+  }
+
+  .globe-caption-top {
+    top: 5%;
+    right: 6%;
+  }
+
+  .globe-caption-bottom {
+    bottom: 3%;
+  }
+
+  .globe-hint {
+    display: none;
+  }
+
+  .hero-title-line {
+    white-space: normal;
+  }
+
+  .hero-title-line-accent {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #heroGlobeCanvas {
+    animation: none;
+    opacity: 1;
+  }
+
+  .hero-word,
+  .hero-title em.hero-word {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+
+/* =========================================================
+   REFERENCE HERO COMPOSITION — wide editorial layout
+   ========================================================= */
+@media (min-width: 901px) {
+  .section-wrap.hero {
+    width: min(1360px, calc(100% - 12vw));
+    min-height: 700px;
+    display: block;
+    padding-top: 0;
+    padding-bottom: 0;
+    position: relative;
+    overflow: visible;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-copy .eyebrow {
+    display: none;
+  }
+
+  .hero-title {
+    position: absolute;
+    z-index: 4;
+    top: 48px;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    font-size: clamp(76px, 7.2vw, 116px);
+    line-height: .99;
+    letter-spacing: -.055em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .hero-title-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hero-title-line-accent {
+    margin-left: clamp(130px, 13vw, 210px);
+    margin-top: 0;
+  }
+
+  .hero-title em.hero-word {
+    color: var(--rose);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .hero-intro {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    top: 455px;
+    width: 450px;
+    max-width: 36%;
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+
+  .hero-actions {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    top: 575px;
+    margin: 0;
+  }
+
+  .hero-meta {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    top: 665px;
+    margin: 0;
+  }
+
+  .hero-art.hero-globe {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    left: calc((100vw - 100%) / -2);
+    right: calc((100vw - 100%) / -2);
+    width: auto;
+    height: 100%;
+    min-height: 700px;
+    border-radius: 0;
+    overflow: visible;
+    transform: none;
+    pointer-events: auto;
+}
+
+  #heroGlobeCanvas {
+    opacity: 1;
+    animation: none;
+  }
+
+  .globe-vignette {
+    display: none;
+  }
+
+  .globe-caption-top {
+    top: 9%;
+    right: 8%;
+  }
+
+  .globe-caption-bottom {
+    bottom: 2%;
+    left: 70%;
+  }
+
+  .globe-hint {
+    right: 1%;
+    bottom: 3%;
+    font-size: 8px;
+  }
+
+  .hero-globe .floating-note {
+    z-index: 2;
+  }
+
+  .hero-globe .note-one {
+    right: 3%;
+    bottom: 18%;
+  }
+
+  .hero-globe .note-two {
+    left: 57%;
+    top: 12%;
+  }
+
+  .hero-sparkle {
+    z-index: 3;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1450px) {
+  .hero-title {
+    font-size: clamp(72px, 6.9vw, 100px);
+  }
+  .hero-title-line-accent {
+    margin-left: clamp(90px, 10vw, 145px);
+  }
+  .hero-intro { top: 435px; }
+  .hero-actions { top: 555px; }
+  .hero-meta { top: 645px; }
+}
+
+@media (max-width: 900px) {
+  .hero-title { white-space: normal; }
+  .hero-title-line-accent { margin-left: 0; }
+}
+
+@media (min-width: 901px) {
+  .site-header {
+    padding-left: max(24px, calc((100vw - 1360px) / 2));
+    padding-right: max(24px, calc((100vw - 1360px) / 2));
+  }
+}
