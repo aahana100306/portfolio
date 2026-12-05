@@ -14,9 +14,11 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations/hero-globe.css">
   <link rel="stylesheet" href="css/animations/about-animation.css">
+  <link rel="stylesheet" href="css/animations/experience-animation.css">
   <script defer src="js/script.js"></script>
   <script defer src="js/animations/hero-globe.js"></script>
   <script defer src="js/animations/about-animation.js"></script>
+  <script defer src="js/animations/experience-animation.js"></script>
 </head>
 
 <body>
@@ -469,73 +471,72 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section section-wrap journey-section" id="experience">
-      <div class="section-heading reveal">
-        <p class="eyebrow">03 / EXPERIENCE</p>
-        <h2>
-          Learning, building,<br>
-          <em>becoming.</em>
-        </h2>
-      </div>
+    <!-- EXPERIENCE: SCROLL-DRIVEN DIFFUSION CHAPTERS -->
+    <section class="section experience-section" id="experience">
+      <div id="exp">
+        <div class="experience-wrap">
+          <div class="experience-top section-heading reveal">
+            <p class="eyebrow">03 / EXPERIENCE</p>
+            <h2>Learning, building,<br><em>becoming.</em></h2>
+          </div>
 
-      <div class="journey-grid">
-        <div class="timeline">
-
-          <article class="timeline-item reveal">
-            <span class="timeline-dot"></span>
-            <p class="timeline-date">EDUCATION</p>
-            <h3>B.Tech — Artificial Intelligence</h3>
-            <p class="timeline-place">Amity University, Noida</p>
-            <p>
-              Building a foundation in artificial intelligence,
-              machine learning, software development and problem-solving.
-            </p>
+          <article class="experience-chapter" id="c0">
+            <div class="experience-art">
+              <div class="experience-frame"><canvas aria-label="Animated halftone illustration representing education"></canvas>
+                <div class="experience-hud"><span>denoising</span><i><b></b></i></div>
+              </div>
+              <p class="experience-prompt"><span>prompt</span>artificial intelligence, machine learning, software development, problem-solving</p>
+            </div>
+            <div class="experience-copy">
+              <p class="experience-number">01</p><p class="experience-kicker">Education</p>
+              <h3>B.Tech — Artificial Intelligence</h3>
+              <p class="experience-org">Amity University, Noida</p>
+              <p class="experience-description">Building a foundation in artificial intelligence, machine learning, software development and problem-solving.</p>
+            </div>
           </article>
 
-          <article class="timeline-item reveal">
-            <span class="timeline-dot"></span>
-            <p class="timeline-date">04 MAY — 10 JULY 2026 · 10 WEEKS</p>
-            <h3>Summer Internship Programme</h3>
-            <p class="timeline-place">
-              Amity Innovation and Design Centre (AIDC) ·
-              Amity University, Noida
-            </p>
-            <p>
-              Completed a 10-week internship, working on a 2-D LiDAR
-              scanner with AI integration for real-time 3-D mapping
-              and object detection as the major project, and Desk Helper
-              as the minor project.
-            </p>
+          <article class="experience-chapter is-flipped" id="c1">
+            <div class="experience-art">
+              <div class="experience-frame"><canvas aria-label="Animated LiDAR scan with object detection"></canvas>
+                <div class="experience-hud"><span>denoising</span><i><b></b></i></div>
+              </div>
+              <p class="experience-prompt"><span>prompt</span>2-D LiDAR scanner, AI integration, real-time 3-D mapping, object detection</p>
+            </div>
+            <div class="experience-copy">
+              <p class="experience-number">02</p><p class="experience-kicker">04 May — 10 July 2026 · 10 weeks</p>
+              <h3>Summer Internship Programme</h3>
+              <p class="experience-org">Amity Innovation and Design Centre (AIDC) · Amity University, Noida</p>
+              <p class="experience-description">Completed a 10-week internship, working on a 2-D LiDAR scanner with AI integration for real-time 3-D mapping and object detection as the major project, and Desk Helper as the minor project.</p>
+            </div>
           </article>
 
-          <article class="timeline-item reveal">
-            <span class="timeline-dot"></span>
-            <p class="timeline-date">AUG — OCT 2026</p>
-            <h3>Technology Internship</h3>
-            <p class="timeline-place">
-              Ekagracit Technologies · IndCasting.com
-            </p>
-            <p>
-              Contributed to a talent and casting platform, including
-              frontend development and interface features.
-            </p>
+          <article class="experience-chapter" id="c2">
+            <div class="experience-art">
+              <div class="experience-frame"><canvas aria-label="Animated interface illustration representing the IndCasting platform"></canvas>
+                <div class="experience-hud"><span>denoising</span><i><b></b></i></div>
+              </div>
+              <p class="experience-prompt"><span>prompt</span>talent and casting platform, frontend development, interface features</p>
+            </div>
+            <div class="experience-copy">
+              <p class="experience-number">03</p><p class="experience-kicker">Aug — Oct 2026</p>
+              <h3>Technology Internship</h3>
+              <p class="experience-org">Ekagracit Technologies · IndCasting.com</p>
+              <p class="experience-description">Contributed to a talent and casting platform, including frontend development and interface features.</p>
+            </div>
           </article>
         </div>
 
-        <aside class="journey-note reveal">
-          <span class="note-star">✳</span>
-          <p class="eyebrow">A NOTE TO SELF</p>
-          <h3>
-            Stay curious.<br>
-            <em>Keep creating.</em>
-          </h3>
-          <p>
-            Every project is a chance to learn something new, ask a better
-            question and make the next version a little better.
-          </p>
-          <span class="note-signature">— Aahana ♡</span>
-        </aside>
+        <div class="experience-close" id="close">
+          <canvas id="aur" aria-hidden="true"></canvas>
+          <div class="experience-note">
+            <span class="experience-star" aria-hidden="true">✳</span>
+            <p class="experience-note-label">A note to self</p>
+            <h3>Stay curious.<br><em>Keep creating.</em></h3>
+            <p>Every project is a chance to learn something new, ask a better question and make the next version a little better.</p>
+            <p class="experience-signature">— Aahana ♡</p>
+            <div class="experience-next">next version · training<div><b></b></div></div>
+          </div>
+        </div>
       </div>
     </section>
 
