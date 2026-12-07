@@ -15,10 +15,12 @@
   <link rel="stylesheet" href="css/animations/hero-globe.css">
   <link rel="stylesheet" href="css/animations/about-animation.css">
   <link rel="stylesheet" href="css/animations/experience-animation.css">
+  <link rel="stylesheet" href="css/animations/toolkit-animation.css">
   <script defer src="js/script.js"></script>
   <script defer src="js/animations/hero-globe.js"></script>
   <script defer src="js/animations/about-animation.js"></script>
   <script defer src="js/animations/experience-animation.js"></script>
+  <script defer src="js/animations/toolkit-animation.js"></script>
 </head>
 
 <body>
@@ -540,77 +542,110 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section skills-section" id="skills">
-      <div class="section-wrap">
-        <div class="section-heading reveal">
+    <!-- SKILLS / INTERACTIVE TOOLKIT -->
+    
+<section class="section skills-section toolkit-section" id="skills">
+  <div class="section-wrap toolkit-wrap">
+
+    <div class="toolkit-layout">
+
+      <div class="toolkit-intro">
+        <div class="section-heading reveal toolkit-heading">
           <p class="eyebrow">05 / MY TOOLKIT</p>
-          <h2>
-            Things I love<br>
-            <em>working with.</em>
-          </h2>
+          <h2>Things I love<br><em>working with.</em></h2>
         </div>
 
-        <div class="skills-layout">
-          <div class="skills-intro reveal">
-            <p class="large-copy">
-              A growing toolkit for turning ideas into intelligent,
-              interactive experiences.
-            </p>
-            <p>
-              These are technologies I've explored through coursework,
-              experiments and projects. I'm always adding something new.
-            </p>
-            <div class="skill-stamp">
-              LEARN<br>
-              BUILD<br>
-              REPEAT <span>✧</span>
-            </div>
-          </div>
+        <p class="toolkit-lead">
+          A growing toolkit for turning ideas into intelligent, interactive experiences.
+        </p>
 
-          <div class="skill-groups">
-            <div class="skill-group reveal">
-              <h3><span>✧</span> AI & MACHINE LEARNING</h3>
-              <div class="skill-pills">
-                <span>Python</span>
-                <span>PyTorch</span>
-                <span>Computer Vision</span>
-                <span>Deep Learning</span>
-                <span>Open3D</span>
-                <span>Audio ML</span>
-              </div>
-            </div>
+        <p class="toolkit-sub">
+          Each card reveals a tool I've experimented with, while every combination tells a little story about how different technologies come together in my projects.
+        </p>
 
-            <div class="skill-group reveal">
-              <h3><span>✧</span> DEVELOPMENT</h3>
-              <div class="skill-pills">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-                <span>React</span>
-                <span>Vite</span>
-                <span>Tailwind CSS</span>
-                <span>NestJS</span>
-                <span>Prisma</span>
-              </div>
-            </div>
-
-            <div class="skill-group reveal">
-              <h3><span>✧</span> HARDWARE & TOOLS</h3>
-              <div class="skill-pills">
-                <span>Raspberry Pi</span>
-                <span>ESP32</span>
-                <span>Git</span>
-                <span>GitHub</span>
-                <span>VS Code</span>
-                <span>Linux</span>
-                <span>Figma</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <svg class="toolkit-badge" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <path id="toolkitCirclePath"
+              d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/>
+          </defs>
+          <circle cx="100" cy="100" r="97"
+            fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <g class="toolkit-badge-spin">
+            <text font-size="14" font-weight="500" fill="currentColor"
+              font-family="DM Sans,sans-serif">
+              <textPath href="#toolkitCirclePath"
+                textLength="440" lengthAdjust="spacing">
+                LEARN · BUILD · REPEAT ·
+              </textPath>
+            </text>
+          </g>
+          <text x="100" y="113" text-anchor="middle"
+            font-size="34" fill="currentColor">✦</text>
+        </svg>
       </div>
-    </section>
+
+      <div class="toolkit-content">
+
+        <div class="toolkit-suit reveal">
+          <div class="toolkit-label">
+            <span>✧</span>
+            <h3>AI &amp; Machine Learning</h3>
+            <small>06</small>
+          </div>
+          <div class="toolkit-card-row"
+            data-toolkit-group="0"
+            aria-label="AI and machine learning tools"></div>
+        </div>
+
+        <div class="toolkit-suit reveal">
+          <div class="toolkit-label">
+            <span>✧</span>
+            <h3>Development</h3>
+            <small>08</small>
+          </div>
+          <div class="toolkit-card-row"
+            data-toolkit-group="1"
+            aria-label="Development tools"></div>
+        </div>
+
+        <div class="toolkit-suit reveal">
+          <div class="toolkit-label">
+            <span>✧</span>
+            <h3>Hardware &amp; Tools</h3>
+            <small>07</small>
+          </div>
+          <div class="toolkit-card-row"
+            data-toolkit-group="2"
+            aria-label="Hardware and tools"></div>
+        </div>
+
+        <div class="toolkit-panel is-empty" aria-live="polite" aria-atomic="true">
+          <div class="toolkit-reading-cards" id="toolkitReadingCards">
+  <canvas class="reading-card reading-card-one"></canvas>
+  <canvas class="reading-card reading-card-two"></canvas>
+  <canvas class="reading-card reading-card-three"></canvas>
+</div>
+
+          <div class="toolkit-info">
+            <small id="toolkitCategory">The deck</small>
+            <h3 id="toolkitName">Your toolkit, as a deck.</h3>
+            <p class="toolkit-verb" id="toolkitVerb">
+              Hover to fan the cards. Click one to turn it over.
+            </p>
+            <p class="toolkit-description" id="toolkitDescription">
+              Choose a technology to see how it fits into the things I build.
+            </p>
+            <button id="toolkitDraw" type="button">
+              Draw a reading ✦
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
 
     <!-- HACKATHONS & IDEATHONS -->
     <section class="section hackathons-section" id="hackathons">

@@ -1,0 +1,586 @@
+/* ==========================================
+   MY TOOLKIT — DECK LAYOUT
+   Adapted from the supplied standalone deck reference.
+   Scoped to #skills so the rest of the portfolio is untouched.
+   ========================================== */
+
+.toolkit-section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(72px, 9vh, 110px) 90px;
+  background: var(--paper);
+  color: var(--ink);
+  border-block: 1px solid var(--line);
+}
+
+.toolkit-wrap {
+  width: min(1380px, calc(100% - 48px));
+  max-width: 1380px;
+  margin-inline: auto;
+  padding-inline: clamp(0px, 2vw, 28px);
+}
+
+.toolkit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+}
+
+.toolkit-intro,
+.toolkit-content {
+  min-width: 0;
+}
+
+.toolkit-intro {
+  padding-top: 0;
+}
+
+.toolkit-heading {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 clamp(28px, 4.5vh, 52px);
+  padding: 0;
+  text-align: left;
+}
+
+.toolkit-heading .eyebrow {
+  margin: 0 0 16px;
+  font-size: 13px;
+  letter-spacing: .16em;
+}
+
+.toolkit-heading h2 {
+  margin: 0;
+  font-size: clamp(48px, 5.6vw, 86px);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+}
+
+.toolkit-lead {
+  max-width: 15em;
+  margin: 0 0 20px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.2vw, 31px);
+  line-height: 1.35;
+}
+
+.toolkit-sub {
+  max-width: 26em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.toolkit-badge {
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin-top: 38px;
+  overflow: visible;
+  color: var(--gold);
+}
+
+.toolkit-badge-spin {
+  transform-origin: 100px 100px;
+  animation: toolkit-spin 26s linear infinite;
+}
+
+@keyframes toolkit-spin {
+  to { transform: rotate(360deg); }
+}
+
+.toolkit-content {
+  padding-top: 0;
+}
+
+.toolkit-suit {
+  margin: 0 0 20px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 58%, transparent);
+}
+
+.toolkit-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 20px;
+  margin: 0 0 14px;
+}
+
+.toolkit-label > span {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.toolkit-label h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.toolkit-label small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+
+/* Overlapping tarot-style technology cards */
+.toolkit-card-row {
+  display: flex;
+  align-items: center;
+  min-height: 190px;
+  padding: 18px 8px 20px 4px;
+  overflow: visible;
+  perspective: 900px;
+  scrollbar-width: none;
+}
+
+.toolkit-card-row::-webkit-scrollbar {
+  display: none;
+}
+
+.toolkit-card {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 clamp(92px, 8.4vw, 120px);
+  width: clamp(92px, 8.4vw, 120px);
+  aspect-ratio: 200 / 280;
+  margin: 0 0 0 calc(clamp(92px, 8.4vw, 120px) * -.34);
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 12px;
+  background: #2a1d33;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .45);
+  transform-style: preserve-3d;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+}
+
+.toolkit-card:first-child {
+  margin-left: 0;
+}
+
+.toolkit-card canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+.toolkit-card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 0%), rgba(255,236,170,.28), transparent 60%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+
+.toolkit-card:hover,
+.toolkit-card:focus-visible {
+  z-index: 10;
+  transform: translateY(-16px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.08);
+  box-shadow: 0 28px 40px -14px rgba(0,0,0,.65), 0 0 30px rgba(217,184,106,.25);
+  outline: none;
+}
+
+.toolkit-card:hover::after,
+.toolkit-card:focus-visible::after {
+  opacity: 1;
+}
+
+.toolkit-card:hover ~ .toolkit-card,
+.toolkit-card:focus-visible ~ .toolkit-card {
+  transform: translateX(30px);
+}
+
+.toolkit-card.is-selected {
+  z-index: 8;
+  transform: translateY(-8px);
+  box-shadow: 0 0 0 2px var(--gold), 0 0 34px rgba(217,184,106,.4);
+}
+
+.toolkit-card.is-drawn {
+  z-index: 9;
+  transform: translateY(-16px);
+  box-shadow: 0 0 0 2px #ffe9b0, 0 0 40px rgba(255,226,150,.55);
+}
+
+/* Reading panel: three cards on the left, copy and action on the right */
+.toolkit-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(18px, 2vw, 30px);
+  min-height: 300px;
+  margin-top: 32px;
+  padding: clamp(20px, 2.2vw, 30px);
+  border: 1px solid color-mix(in srgb, var(--gold) 72%, transparent);
+  background: color-mix(in srgb, var(--blush) 70%, var(--paper));
+  box-shadow: 0 16px 40px rgba(142,94,116,.08);
+}
+
+.toolkit-panel::after {
+  position: absolute;
+  inset: 8px -8px -8px 8px;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.toolkit-reading-cards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: 230px;
+  perspective: 1000px;
+}
+
+.reading-card {
+  position: relative;
+  display: block;
+  flex: 0 0 38%;
+  width: 38%;
+  height: auto;
+  aspect-ratio: 200 / 280;
+  margin-left: -10%;
+  border: 1px solid color-mix(in srgb, var(--gold) 72%, transparent);
+  border-radius: 9px;
+  background: #241a2b;
+  box-shadow: 0 8px 22px rgba(0,0,0,.2);
+  transform-origin: center;
+  transition: transform .65s cubic-bezier(.2,.8,.2,1), opacity .5s ease, filter .5s ease;
+}
+
+.reading-card:first-child {
+  z-index: 3;
+  margin-left: 0;
+  transform: translateY(-5px) rotate(-2deg);
+}
+
+.reading-card:nth-child(2) {
+  z-index: 2;
+  transform: translateY(3px) rotate(1deg);
+}
+
+.reading-card:nth-child(3) {
+  z-index: 1;
+  transform: translateY(8px) rotate(3deg);
+}
+
+.toolkit-reading-cards.is-revealing .reading-card:first-child {
+  animation: toolkit-card-deal .7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.toolkit-reading-cards.is-revealing .reading-card:nth-child(2) {
+  animation: toolkit-card-deal .7s .12s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.toolkit-reading-cards.is-revealing .reading-card:nth-child(3) {
+  animation: toolkit-card-deal .7s .24s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes toolkit-card-deal {
+  from { opacity: 0; transform: translateY(30px) rotate(0) scale(.88); }
+  to { opacity: 1; }
+}
+
+.reading-card.is-hidden-card {
+  filter: brightness(.9);
+}
+
+.reading-card.is-revealed {
+  filter: brightness(1.08);
+  box-shadow: 0 0 22px rgba(220,184,116,.2);
+}
+
+.toolkit-info {
+  min-width: 0;
+}
+
+.toolkit-info > small {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.toolkit-info h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.toolkit-verb {
+  min-height: 1.3em;
+  margin: 0 0 12px;
+  color: var(--rose);
+  font-family: var(--serif);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.toolkit-description {
+  min-height: 3em;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+#toolkitDraw {
+  padding: 13px 23px;
+  border: 1px solid color-mix(in srgb, var(--gold) 78%, transparent);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  font: 700 11px var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+
+#toolkitDraw:hover,
+#toolkitDraw:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  background: var(--ink);
+  color: var(--paper);
+  outline: none;
+}
+
+/* Dark theme — same geometry, dark reference palette */
+body[data-theme="dark"] .toolkit-section {
+  background: #1a1520;
+  color: #f6e9f0;
+  border-color: #d8b875;
+}
+
+body[data-theme="dark"] .toolkit-lead,
+body[data-theme="dark"] .toolkit-label h3,
+body[data-theme="dark"] .toolkit-info h3 {
+  color: #f6e9f0;
+}
+
+body[data-theme="dark"] .toolkit-sub,
+body[data-theme="dark"] .toolkit-label small,
+body[data-theme="dark"] .toolkit-description {
+  color: #b9a9b8;
+}
+
+body[data-theme="dark"] .toolkit-badge { color: #d9b86a; }
+body[data-theme="dark"] .toolkit-panel {
+  border-color: #d9b86a;
+  background: rgba(54,40,58,.72);
+  box-shadow: 0 16px 40px rgba(0,0,0,.2);
+}
+body[data-theme="dark"] .toolkit-panel::after { border-color: rgba(217,184,106,.3); }
+body[data-theme="dark"] .toolkit-info > small { color: #e8cd7c; }
+body[data-theme="dark"] .toolkit-verb { color: #d4a0c0; }
+body[data-theme="dark"] #toolkitDraw {
+  background: #2e2038;
+  color: #f6e9f0;
+  border-color: rgba(217,184,106,.75);
+}
+body[data-theme="dark"] #toolkitDraw:hover,
+body[data-theme="dark"] #toolkitDraw:focus-visible {
+  background: #f0ddae;
+  color: #211925;
+}
+
+@media (max-width: 1050px) {
+  .toolkit-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+    gap: 34px;
+  }
+  .toolkit-heading h2 { font-size: clamp(46px, 5.2vw, 66px); }
+  .toolkit-card { flex-basis: 105px; width: 105px; margin-left: -36px; }
+  .toolkit-card:first-child { margin-left: 0; }
+  .toolkit-panel { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 16px; padding: 18px; }
+  .toolkit-reading-cards { height: 195px; }
+  .toolkit-verb { font-size: 16px; }
+}
+
+@media (max-width: 760px) {
+  .toolkit-section { padding-block: 65px; }
+  .toolkit-wrap { width: calc(100% - 40px); padding-inline: 0; }
+  .toolkit-layout { grid-template-columns: 1fr; gap: 42px; }
+  .toolkit-heading { margin-bottom: 28px; }
+  .toolkit-heading h2 { font-size: clamp(46px, 10vw, 68px); }
+  .toolkit-lead { font-size: 25px; }
+  .toolkit-sub { font-size: 14px; }
+  .toolkit-badge { width: 110px; height: 110px; margin-top: 25px; }
+  .toolkit-card-row {
+    min-height: 170px;
+    padding: 15px 8px 20px 4px;
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+  .toolkit-card { flex-basis: 100px; width: 100px; margin-left: -32px; }
+  .toolkit-card:hover ~ .toolkit-card,
+  .toolkit-card:focus-visible ~ .toolkit-card { transform: none; }
+  .toolkit-panel {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    min-height: 0;
+    margin-top: 22px;
+    padding: 18px;
+  }
+  .toolkit-reading-cards { height: 205px; max-width: 390px; margin-inline: auto; }
+  .reading-card { flex-basis: 34%; width: 34%; margin-left: -5%; }
+  .reading-card:first-child { margin-left: 0; }
+  .toolkit-info h3 { font-size: 25px; }
+  .toolkit-verb { font-size: 15px; }
+  .toolkit-description { min-height: 0; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolkit-badge-spin,
+  .toolkit-card,
+  .toolkit-card::after,
+  .reading-card,
+  .toolkit-reading-cards.is-revealing .reading-card { animation: none; transition: none; }
+}
+
+/* Initial deck state: one upright card back, with the invitation beside it. */
+.toolkit-panel.is-empty {
+  width: 100%;
+  margin-left: 0;
+  grid-column: auto;
+  grid-template-columns: 160px minmax(0, 1fr);
+  min-height: 280px;
+  gap: 32px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.toolkit-panel.is-empty .toolkit-reading-cards,
+.toolkit-panel .toolkit-reading-cards.is-single {
+  height: 190px;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+.toolkit-panel.is-empty .reading-card,
+.toolkit-panel .toolkit-reading-cards.is-single .reading-card {
+  display: block;
+  flex: 0 0 135px;
+  width: 135px;
+  max-width: 100%;
+  height: 190px;
+  margin: 0;
+  aspect-ratio: 200 / 280;
+  transform: none;
+  opacity: 1;
+}
+
+.toolkit-panel .toolkit-reading-cards.is-single .reading-card:not(:first-child) {
+  display: none;
+}
+
+.toolkit-panel.is-empty .toolkit-info {
+  min-height: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-block: 0;
+}
+
+.toolkit-panel.is-empty .toolkit-info > small {
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.toolkit-panel.is-empty .toolkit-info {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.toolkit-panel.is-empty .toolkit-info > small {
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.toolkit-panel.is-empty .toolkit-info h3 {
+  margin-bottom: 12px;
+  font-size: 36px;
+  line-height: 1.12;
+}
+
+.toolkit-panel.is-empty .toolkit-verb {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.toolkit-panel.is-empty .toolkit-description {
+  display: none;
+}
+
+.toolkit-panel.is-empty #toolkitDraw {
+  margin-top: 20px;
+  padding: 14px 24px;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .toolkit-panel.is-empty {
+  width: 100%;
+  margin-left: 0;
+  grid-template-columns: 1fr;
+  min-height: 0;
+  gap: 24px;
+  padding: 24px;
+}
+  .toolkit-panel.is-empty .toolkit-reading-cards {
+    height: 300px;
+  }
+  .toolkit-panel.is-empty .reading-card,
+  .toolkit-panel .toolkit-reading-cards.is-single .reading-card {
+    flex-basis: 210px;
+    width: 210px;
+    height: 294px;
+  }
+  .toolkit-panel.is-empty .toolkit-info {
+    min-height: 260px;
+  }
+  .toolkit-panel.is-empty .toolkit-info h3 {
+    font-size: clamp(34px, 9vw, 48px);
+  }
+  .toolkit-panel.is-empty .toolkit-verb {
+    font-size: 20px;
+  }
+  .toolkit-panel.is-empty #toolkitDraw {
+    margin-top: 28px;
+  }
+}

@@ -1271,3 +1271,19 @@ body[data-theme="dark"] .unified-contact .site-footer {
     display: none;
   }
 }
+
+/* Toolkit reading description — match the reference */
+#toolkitDescription {
+    font-family: var(--font-display, "Playfair Display", Georgia, serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    font-weight: 200;
+    color: #d99abb;
+    line-height: 1.4;
+}
+
+#toolkitDescription .toolkit-highlight {
+    color: #e8c96f;
+    font-style: italic;
+    font-weight: 700;
+}
